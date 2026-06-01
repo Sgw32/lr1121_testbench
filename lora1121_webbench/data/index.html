@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LR1121 Web Bench</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <p class="eyebrow">Waveshare ESP32-S3 + LR1121</p>
+      <h1>LR1121 Web Bench</h1>
+      <p>Hotspot playground for 2.0-2.4 GHz LoRa packet tests, stream reads, writes, and spectrum scans.</p>
+    </div>
+    <div class="status" id="status">Connecting…</div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>LoRa radio settings</h2>
+      <form id="configForm" class="grid">
+        <label>Frequency (Hz)<input name="freq" type="number" min="150000000" max="2500000000" step="1000"></label>
+        <label>Spreading factor<select name="sf"><option>5</option><option>6</option><option selected>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></label>
+        <label>Bandwidth (kHz)<select name="bw"><option>125</option><option selected>203</option><option>250</option><option>406</option><option>500</option><option>812</option></select></label>
+        <label>Coding rate 4/x<select name="cr"><option selected>5</option><option>6</option><option>7</option><option>8</option></select></label>
+        <label>TX power (dBm)<input name="power" type="number" min="-9" max="22" value="13"></label>
+        <label>Preamble symbols<input name="preamble" type="number" min="4" value="8"></label>
+        <label>Sync word<input name="sync" type="number" min="0" max="255" value="18"></label>
+        <label class="check"><input name="crc" type="checkbox"> CRC</label>
+        <label class="check"><input name="iq" type="checkbox"> Invert IQ</label>
+        <button type="submit">Apply settings</button>
+      </form>
+    </section>
+
+    <section class="card split">
+      <div>
+        <h2>Write LoRa data</h2>
+        <textarea id="payload" maxlength="255">hello lr1121</textarea>
+        <button id="sendBtn">Transmit payload</button>
+      </div>
+      <div>
+        <h2>Read stream</h2>
+        <div class="buttons"><button id="rxStart">Start RX</button><button id="rxStop">Stop RX</button><button id="clearPackets">Clear</button></div>
+        <div id="packets" class="packets"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Spectrum scan</h2>
+      <form id="scanForm" class="grid scan-grid">
+        <label>Start Hz<input name="start" type="number" value="2390000000" step="1000"></label>
+        <label>Stop Hz<input name="stop" type="number" value="2410000000" step="1000"></label>
+        <label>Step Hz<input name="step" type="number" value="200000" step="1000"></label>
+        <label>Samples/point<input name="samples" type="number" value="4" min="1" max="64"></label>
+        <button type="submit">Scan spectrum</button>
+      </form>
+      <canvas id="spectrum" width="1100" height="360"></canvas>
+    </section>
+  </main>
+
+  <footer id="log"></footer>
+  <script src="/app.js"></script>
+</body>
+</html>
